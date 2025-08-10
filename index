@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Branching Scenario: Macro Signals & Financial Strategy</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* New Color Scheme: Black, White, Gray, Yellow */
+        :root {
+            --main-bg: #f5f5f5; /* Light Gray */
+            --container-bg: #ffffff; /* White */
+            --header-bg: #212121; /* Near Black */
+            --header-text: #ffffff; /* White */
+            --primary-text: #212121; /* Near Black */
+            --secondary-text: #757575; /* Medium Gray */
+            --accent-yellow: #FFC72C; /* Yellow */
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--main-bg);
+        }
+
+        .header-bg { background-color: var(--header-bg); }
+        .header-text { color: var(--header-text); }
+        .primary-text { color: var(--primary-text); }
+        
+        .choice-btn {
+            background-color: var(--container-bg);
+            color: var(--primary-text);
+            border: 2px solid var(--accent-yellow);
+            transition: all 0.3s ease;
+        }
+        .choice-btn:hover {
+            background-color: var(--accent-yellow);
+            color: var(--primary-text);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+        }
+        
+        .outcome-card {
+            transition: opacity 0.5s ease-in-out;
+            border-left-color: var(--accent-yellow);
+            background-color: #fafafa;
+        }
+    </style>
+</head>
+<body class="flex items-center justify-center min-h-screen p-4">
+
+    <div id="scenario-container" class="w-full max-w-3xl bg-white rounded-xl shadow-2xl overflow-hidden">
+        
+        <div id="header" class="p-6 header-bg header-text">
+            <h1 class="text-2xl md:text-3xl font-bold">Financial Strategy Simulation</h1>
+            <p class="mt-1 opacity-90">You are the CFO. Make the right call based on the economic climate.</p>
+        </div>
+
+        <div id="content-area" class="p-6 md:p-8">
+            <!-- Scenario content will be injected here by JavaScript -->
+        </div>
+
+    </div>
+
+    <script>
+        // --- DATA: SCENARIOS & OUTCOMES ---
+        const scenarios = {
+            start: {
+                title: "Welcome, CFO!",
+                signal: "Your goal is to navigate your company through a series of economic events. Each decision will impact your company's financial health. Let's begin with your first challenge.",
+                question: "Are you ready to start?",
+                choices: [
+                    { text: "Let's Go!", outcome: "Great! Here is your first briefing.", nextScene: "capitalBudgeting" }
+                ]
+            },
+            capitalBudgeting: {
+                title: "Capital Budgeting Decision",
+                signal: "<strong>The Signal:</strong> Economic forecasts are optimistic! GDP is projected to grow by 4% this year. However, to combat rising inflation, the central bank has just increased benchmark interest rates by 0.75%.",
+                question: "Your team wants to build a major new factory. The project requires significant financing. What's your decision?",
+                choices: [
+                    { 
+                        text: "Greenlight the Project", 
+                        outcome: "<strong>Risky Move.</strong> While high growth is good, the higher interest rates increase your Weighted Average Cost of Capital (WACC), making the project's financing more expensive and potentially erasing its profitability.",
+                        nextScene: "financing"
+                    },
+                    { 
+                        text: "Delay and Re-evaluate", 
+                        outcome: "<strong>Prudent Choice.</strong> You've decided to wait until the cost of capital is more favorable. This protects the company's bottom line by avoiding a project that might not meet its required rate of return due to high financing costs.",
+                        nextScene: "financing"
+                    }
+                ]
+            },
+            financing: {
+                title: "Financing a New Initiative",
+                signal: "<strong>The Signal:</strong> The economy has stabilized, and interest rates are now at a historic low. Investor confidence is high, and the stock market is performing well.",
+                question: "You need to fund a new software upgrade. How do you pay for it?",
+                choices: [
+                    { 
+                        text: "Take out a long-term loan (Debt)", 
+                        outcome: "<strong>Excellent Decision.</strong> With low interest rates, debt is currently the cheaper form of capital. You can fund the initiative without diluting ownership, taking advantage of the favorable economic conditions.",
+                        nextScene: "workingCapital"
+                    },
+                    { 
+                        text: "Issue new company stock (Equity)", 
+                        outcome: "<strong>A Safe, but Costly Option.</strong> While issuing equity avoids debt, you're selling ownership stakes when borrowing is cheap. This is a more expensive way to raise capital in the current low-interest-rate environment.",
+                        nextScene: "workingCapital"
+                    }
+                ]
+            },
+            workingCapital: {
+                title: "Working Capital Management",
+                signal: "<strong>The Signal:</strong> Breaking news alerts flash across your screen: a major credit crunch is unfolding, and economists are now predicting a sharp, imminent recession. Cash is about to become king.",
+                question: "What is your most urgent priority for managing the company's day-to-day cash flow?",
+                choices: [
+                    { 
+                        text: "Tighten credit terms for customers", 
+                        outcome: "<strong>Correct.</strong> In a recession, customers pay slower. By tightening credit terms (e.g., shortening payment windows from 60 to 30 days), you accelerate cash collection, protecting your company from a potential cash flow crisis.",
+                        nextScene: "international"
+                    },
+                    { 
+                        text: "Order extra inventory to avoid stockouts", 
+                        outcome: "<strong>Dangerous Move.</strong> While supply chain is a concern, tying up cash in inventory right before a recession is risky. The cost of holding that inventory rises, and you might be stuck with unsold goods if demand plummets.",
+                        nextScene: "international"
+                    }
+                ]
+            },
+            international: {
+                title: "International Operations & Currency Risk",
+                signal: "<strong>The Signal:</strong> Your company, based in the U.S., sells a significant amount of goods in Germany. The US Dollar has been strengthening rapidly against the Euro for the past month.",
+                question: "This trend means your products are becoming more expensive for German buyers. How do you protect your European profits?",
+                choices: [
+                    { 
+                        text: "Do nothing and absorb the risk", 
+                        outcome: "<strong>High Risk.</strong> By doing nothing, your profit margins on each sale in Europe will shrink. If the dollar continues to strengthen, you could even start losing money on your European operations.",
+                        nextScene: "end"
+                    },
+                    { 
+                        text: "Use hedging tools to lock in an exchange rate", 
+                        outcome: "<strong>Smart Financial Strategy.</strong> By using a tool like a forward contract, you lock in a specific USD/EUR exchange rate for future sales. This removes uncertainty and protects your profits from currency volatility.",
+                        nextScene: "end"
+                    }
+                ]
+            },
+            end: {
+                title: "Simulation Complete!",
+                signal: "You've successfully navigated a series of complex financial decisions. Your choices demonstrate how macroeconomic signals are not just abstract headlines—they are critical inputs for sound financial strategy.",
+                question: "Well done, CFO!",
+                choices: [
+                    { text: "Restart Simulation", outcome: "Let's try again!", nextScene: "start" }
+                ]
+            }
+        };
+
+        // --- DOM ELEMENTS ---
+        const contentArea = document.getElementById('content-area');
+
+        // --- LOGIC ---
+        function renderScene(sceneId) {
+            const scene = scenarios[sceneId];
+            
+            // 1. Create the HTML content for the new scene
+            let choicesHtml = scene.choices.map(choice => 
+                `<button data-next-scene="${choice.nextScene}" data-outcome="${choice.outcome}" class="choice-btn w-full text-left p-4 rounded-lg font-semibold shadow-sm">${choice.text}</button>`
+            ).join('');
+
+            const sceneHtml = `
+                <div id="scene-content">
+                    <h2 class="text-xl md:text-2xl font-bold primary-text">${scene.title}</h2>
+                    <div class="prose max-w-none mt-4 text-gray-700">${scene.signal}</div>
+                    <p class="mt-6 font-semibold text-gray-800">${scene.question}</p>
+                    <div class="mt-4 space-y-3">${choicesHtml}</div>
+                </div>
+                <div id="outcome-card" class="hidden opacity-0 p-6 rounded-lg border-l-4 mt-6">
+                    <p id="outcome-text" class="text-gray-800"></p>
+                </div>
+            `;
+            
+            // 2. Display the new scene
+            contentArea.innerHTML = sceneHtml;
+        }
+
+        // --- EVENT LISTENER ---
+        contentArea.addEventListener('click', function(e) {
+            // We only care about clicks on our choice buttons
+            if (!e.target.classList.contains('choice-btn')) {
+                return;
+            }
+
+            const button = e.target;
+            const nextScene = button.dataset.nextScene;
+            const outcome = button.dataset.outcome;
+
+            // Disable all buttons to prevent double-clicking
+            document.querySelectorAll('.choice-btn').forEach(btn => {
+                btn.disabled = true;
+                btn.style.opacity = '0.7';
+                btn.style.cursor = 'not-allowed';
+            });
+            button.style.backgroundColor = 'var(--accent-yellow)';
+            button.style.color = 'var(--primary-text)';
+
+            // Show the outcome
+            const outcomeCard = document.getElementById('outcome-card');
+            const outcomeText = document.getElementById('outcome-text');
+            
+            outcomeText.innerHTML = outcome;
+            outcomeCard.classList.remove('hidden');
+            setTimeout(() => {
+                outcomeCard.style.opacity = '1';
+            }, 50); // Small delay to allow CSS transition to trigger
+
+            // Wait a moment, then render the next scene
+            setTimeout(() => {
+                renderScene(nextScene);
+            }, 4000); // 4-second delay to read the outcome
+        });
+
+        // --- INITIALIZATION ---
+        window.onload = () => {
+            renderScene('start');
+        };
+    </script>
+</body>
+</html>
